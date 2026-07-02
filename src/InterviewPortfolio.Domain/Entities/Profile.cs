@@ -1,4 +1,5 @@
-﻿using System;
+﻿using InterviewPortfolio.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,16 +9,8 @@ namespace InterviewPortfolio.Domain.Entities
     /// Represents the professional identity of the portfolio owner.
     /// This is the central business entity of the application.
     /// </summary>
-    public class Profile
+    public class Profile : BaseEntity
     {
-        // ==========================================================
-        // WHY:
-        // Every Entity should have an identity independent of the
-        // database. Guid gives globally unique identifiers.
-        // We'll discuss why Guid instead of int when we introduce EF Core.
-        // ==========================================================
-        public Guid Id { get; private set; }
-
         // Owner's full professional name.
         public string FullName { get; private set; } = string.Empty;
 

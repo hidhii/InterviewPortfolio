@@ -1,13 +1,12 @@
-﻿using System;
+﻿using InterviewPortfolio.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace InterviewPortfolio.Domain.Entities
 {
-    public class Technology
+    public class Technology : BaseEntity
     {
-        public Guid Id { get; private set; }
-
         public string Name { get; private set; } = string.Empty;
 
         public string Version { get; private set; } = string.Empty;

@@ -1,12 +1,12 @@
-﻿using System;
+﻿using InterviewPortfolio.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace InterviewPortfolio.Domain.Entities
 {
-    public class Project
+    public class Project : BaseEntity
     {
-        public Guid Id { get; private set; }
 
         public string Title { get; private set; } = string.Empty;
 

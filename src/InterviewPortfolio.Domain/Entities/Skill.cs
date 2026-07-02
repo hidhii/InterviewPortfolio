@@ -1,12 +1,12 @@
-﻿using System;
+﻿using InterviewPortfolio.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace InterviewPortfolio.Domain.Entities
 {
-    public class Skill
+    public class Skill : BaseEntity
     {
-        public Guid Id { get; private set; }
 
         // Example:
         // ASP.NET Core

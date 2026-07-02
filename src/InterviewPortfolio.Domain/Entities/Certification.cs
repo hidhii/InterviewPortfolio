@@ -1,12 +1,12 @@
-﻿using System;
+﻿using InterviewPortfolio.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace InterviewPortfolio.Domain.Entities
 {
-    public class Certification
+    public class Certification : BaseEntity
     {
-        public Guid Id { get; private set; }
         public string Name { get; private set; } = string.Empty;
         public string Provider { get; private set; } = string.Empty;
         public DateTime? IssueDate { get; private set; }
