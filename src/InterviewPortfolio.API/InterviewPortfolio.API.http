@@ -1,6 +1,13 @@
 @InterviewPortfolio.API_HostAddress = http://localhost:5210
 
-GET {{InterviewPortfolio.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Login
+
+POST https://localhost:7040/api/auth/login
+Content-Type: application/json
+
+{
+    "userName": "admin",
+    "password": "Admin@123"
+}
 
 ###

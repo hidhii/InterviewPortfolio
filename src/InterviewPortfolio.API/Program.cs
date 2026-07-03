@@ -1,3 +1,4 @@
+using InterviewPortfolio.API.Middleware;
 using InterviewPortfolio.Application.Common;
 using InterviewPortfolio.Infrastructure;
 using InterviewPortfolio.Infrastructure.Persistence.Context;
@@ -53,6 +54,8 @@ builder.Services
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+app.UseGlobalExceptionHandling();
 
 // -------------------------------
 // Seed Database
