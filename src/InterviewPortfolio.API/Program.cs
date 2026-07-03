@@ -1,5 +1,7 @@
 using InterviewPortfolio.Application.Common;
 using InterviewPortfolio.Infrastructure;
+using InterviewPortfolio.Infrastructure.Persistence.Context;
+using InterviewPortfolio.Infrastructure.Persistence.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,18 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+// -------------------------------
+// Seed Database
+// -------------------------------
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    await DatabaseSeeder.SeedAsync(dbContext);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

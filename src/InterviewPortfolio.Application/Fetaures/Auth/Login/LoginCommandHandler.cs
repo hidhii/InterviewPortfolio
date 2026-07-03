@@ -1,4 +1,5 @@
-﻿using InterviewPortfolio.Application.Interfaces;
+﻿using BCrypt.Net;
+using InterviewPortfolio.Application.Interfaces;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -25,7 +26,32 @@ namespace InterviewPortfolio.Application.Fetaures.Auth.Login
             LoginCommand request,
             CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var user = await _userRepository.GetByUserNameAsync(
+            request.UserName,
+            cancellationToken);
+
+            if (user is null)
+            {
+                throw new UnauthorizedAccessException("Invalid username or password.");
+            }
+
+            var isValid =
+                BCrypt.Net.BCrypt.Verify(
+                    request.Password,
+                    user.PasswordHash);
+
+            if (!isValid)
+            {
+                throw new UnauthorizedAccessException("Invalid username or password.");
+            }
+
+            var token = _jwtTokenGenerator.Generate(user);
+
+            return new LoginResponse
+            {
+                AccessToken = token,
+                ExpiresOn = DateTime.UtcNow.AddHours(1)
+            };
         }
     }
 }

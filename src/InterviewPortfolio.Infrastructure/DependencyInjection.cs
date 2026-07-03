@@ -1,6 +1,7 @@
 ﻿using InterviewPortfolio.Application.Interfaces;
 using InterviewPortfolio.Infrastructure.Persistence.Context;
 using InterviewPortfolio.Infrastructure.Persistence.Repositories;
+using InterviewPortfolio.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,6 +24,8 @@ namespace InterviewPortfolio.Infrastructure
             });
 
             services.AddScoped<IProfileRepository, ProfileRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();            
 
             return services;
         }
