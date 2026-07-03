@@ -1,0 +1,28 @@
+﻿using InterviewPortfolio.Application.Fetaures.Profile.Queries;
+using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace InterviewPortfolio.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProfileController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+
+        public ProfileController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            var profile =
+                await _mediator.Send(new GetProfileQuery());
+
+            return Ok(profile);
+        }
+    }
+}

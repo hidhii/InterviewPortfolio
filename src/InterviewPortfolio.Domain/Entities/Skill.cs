@@ -22,3 +22,4 @@ namespace InterviewPortfolio.Domain.Entities
 
         public bool IsFeatured { get; private set; }
     }
+}
