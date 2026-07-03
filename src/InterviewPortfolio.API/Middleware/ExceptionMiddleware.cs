@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using Serilog;
+using FluentValidation;
 
 namespace InterviewPortfolio.API.Middleware
 {
@@ -71,6 +72,20 @@ namespace InterviewPortfolio.API.Middleware
                     problem.Title = "Bad Request";
 
                     problem.Detail = exception.Message;
+
+                    break;
+
+                case ValidationException validationException:
+
+                    context.Response.StatusCode = 400;
+
+                    problem.Title = "Validation Failed";
+
+                    problem.Detail =
+                        string.Join(
+                            Environment.NewLine,
+                            validationException.Errors
+                                .Select(x => x.ErrorMessage));
 
                     break;
 

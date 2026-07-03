@@ -1,4 +1,6 @@
 ﻿using FluentValidation;
+using InterviewPortfolio.Application.Common.Behaviours;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -17,6 +19,10 @@ namespace InterviewPortfolio.Application.Common
 
             services.AddValidatorsFromAssembly(
                 Assembly.GetExecutingAssembly());
+
+            services.AddTransient(
+                typeof(IPipelineBehavior<,>),
+                typeof(ValidationBehavior<,>));
 
             return services;
         }
