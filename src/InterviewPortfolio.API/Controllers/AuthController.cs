@@ -1,5 +1,6 @@
 ﻿using InterviewPortfolio.Application.Fetaures.Auth.Login;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,6 +18,7 @@ namespace InterviewPortfolio.API.Controllers
         }
 
         [HttpPost("login")]
+        [AllowAnonymous]
         public async Task<IActionResult> Login(
             LoginCommand command)
         {
