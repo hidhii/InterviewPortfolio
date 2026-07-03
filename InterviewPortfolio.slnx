@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="src/InterviewPortfolio.API/InterviewPortfolio.API.csproj" />
   <Project Path="src/InterviewPortfolio.Application/InterviewPortfolio.Application.csproj" />
   <Project Path="src/InterviewPortfolio.Domain/InterviewPortfolio.Domain.csproj" />
   <Project Path="src/InterviewPortfolio.Infrastructure/InterviewPortfolio.Infrastructure.csproj" />
