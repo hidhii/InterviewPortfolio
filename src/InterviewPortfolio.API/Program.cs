@@ -6,8 +6,19 @@ using InterviewPortfolio.Infrastructure.Persistence.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Serilog;
+
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(new ConfigurationBuilder()
+        .AddJsonFile("appsettings.json")
+        .Build())
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog();
 
 // Add services to the container.
 
@@ -56,6 +67,8 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.UseGlobalExceptionHandling();
+
+app.UseSerilogRequestLogging();
 
 // -------------------------------
 // Seed Database

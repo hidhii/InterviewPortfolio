@@ -47,11 +47,12 @@ namespace InterviewPortfolio.Application.Fetaures.Auth.Login
 
             var token = _jwtTokenGenerator.Generate(user);
 
-            return new LoginResponse
-            {
-                AccessToken = token,
-                ExpiresOn = DateTime.UtcNow.AddHours(1)
-            };
+            //return new LoginResponse
+            //{
+            //    AccessToken = token,
+            //    ExpiresOn = DateTime.UtcNow.AddHours(1)
+            //};
+            throw new Exception("Testing logging");
         }
     }
 }

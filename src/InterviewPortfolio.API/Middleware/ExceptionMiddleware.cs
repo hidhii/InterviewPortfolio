@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using Serilog;
 
 namespace InterviewPortfolio.API.Middleware
 {
@@ -16,10 +17,20 @@ namespace InterviewPortfolio.API.Middleware
         {
             try
             {
-                await _next(context);
+                using (Serilog.Context.LogContext.PushProperty(
+                "CorrelationId",
+                context.TraceIdentifier))
+                {
+                    await _next(context);
+                }
             }
             catch (Exception ex)
             {
+                Log.Error(
+                ex,
+                "Unhandled exception while processing {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
                 await HandleExceptionAsync(context, ex);
             }
         }
