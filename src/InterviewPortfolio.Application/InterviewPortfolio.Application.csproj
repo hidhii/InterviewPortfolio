@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Fetaures\Profile\Commands\" />
-    <Folder Include="Interfaces\" />
     <Folder Include="DTOs\" />
     <Folder Include="Behaviours\" />
   </ItemGroup>
